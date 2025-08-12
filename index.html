@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modular Creative Factory</title>
+    <style>
+        :root {
+            --primary: #2A416A;
+            --secondary: #5C85D6;
+            --accent: #FF7D54;
+            --light: #F5F7FA;
+            --dark: #0F172A;
+            --success: #22C55E;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+            --gray: #94A3B8;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Helvetica, Arial, sans-serif;
+            font-size: 13px;
+        }
+        
+        body {
+            background-color: #F1F5F9;
+            color: var(--dark);
+        }
+        
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        .sidebar {
+            width: 220px;
+            background-color: var(--primary);
+            color: white;
+            padding: 20px 0;
+            flex-shrink: 0;
+        }
+        
+        .logo {
+            padding: 0 20px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .logo h1 {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .logo span {
+            font-size: 12px;
+            opacity: 0.7;
+        }
+        
+        .menu {
+            list-style: none;
+        }
+        
+        .menu-item {
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            display: flex;
+            align-items: center;
+        }
+        
+        .menu-item.active {
+            background-color: rgba(255,255,255,0.1);
+            border-left: 3px solid var(--accent);
+        }
+        
+        .menu-item:hover {
+            background-color: rgba(255,255,255,0.05);
+        }
+        
+        .menu-item i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .main-content {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #E2E8F0;
+        }
+        
+        .header h2 {
+            font-size: 20px;
+            font-weight: bold;
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 8px 16px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.2s;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #1e325c;
+        }
+        
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary);
+            border: 1px solid #E2E8F0;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #F8FAFC;
+        }
+        
+        .btn-accent {
+            background-color: var(--accent);
+            color: white;
+        }
+        
+        .btn-accent:hover {
+            background-color: #f86e40;
+        }
+        
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .card-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid #E2E8F0;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .card-body {
+            padding: 20px;
+        }
+        
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #E2E8F0;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+        }
+        
+        .tab.active {
+            border-bottom-color: var(--accent);
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 8px 12px;
+            border-radius: 4px;
+            border: 1px solid #CBD5E1;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+        
+        .storyboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .storyboard-item {
+            border: 1px solid #CBD5E1;
+            border-radius: 6px;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+        
+        .storyboard-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .storyboard-item.selected {
+            border: 2px solid var(--accent);
+        }
+        
+        .storyboard-preview {
+            height: 150px;
+            background-color: #F1F5F9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+        }
+        
+        .storyboard-info {
+            padding: 10px;
+        }
+        
+        .storyboard-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .storyboard-desc {
+            font-size: 12px;
+            color: var(--gray);
+        }
+        
+        .module-builder {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .module-library {
+            width: 300px;
+            flex-shrink: 0;
+        }
+        
+        .module-search {
+            margin-bottom: 15px;
+        }
+        
+        .module-categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 10px;
+        }
+        
+        .module-category {
+            padding: 5px 10px;
+            background-color: #F1F5F9;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        
+        .module-category.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .module-items {
+            max-height: 500px;
+            overflow-y: auto;
+            border: 1px solid #E2E8F0;
+            border-radius: 4px;
+        }
+        
+        .module-item {
+            padding: 10px;
+            border-bottom: 1px solid #E2E8F0;
+            cursor: move;
+            background-color: white;
+        }
+        
+        .module-item:last-child {
+            border-bottom: none;
+        }
+        
+        .module-title {
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+        
+        .module-meta {
+            display: flex;
+            gap: 10px;
+            font-size: 11px;
+            color: var(--gray);
+        }
+        
+        .module-tag {
+            background-color: #F1F5F9;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+        
+        .builder-canvas {
+            flex: 1;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            background-color: #F8FAFC;
+            padding: 20px;
+            min-height: 500px;
+        }
+        
+        .storyboard-slots {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .slot {
+            background-color: white;
+            border: 1px dashed #CBD5E1;
+            border-radius: 6px;
+            padding: 15px;
+            min-height: 80px;
+        }
+        
+        .slot-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .slot-title {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .slot-actions {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .slot-content {
+            background-color: #F1F5F9;
+            padding: 10px;
+            border-radius: 4px;
+            min-height: 40px;
+        }
+        
+        .slot-content.empty {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            font-style: italic;
+        }
+        
+        .slot-content.filled {
+            background-color: #E0E7FF;
+            border-left: 3px solid var(--primary);
+        }
+        
+        .builder-preview {
+            margin-top: 20px;
+            background-color: white;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            padding: 20px;
+        }
+        
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #E2E8F0;
+        }
+        
+        .preview-screen {
+            background-color: #F1F5F9;
+            border-radius: 8px;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+        }
+        
+        .batch-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #E2E8F0;
+        }
+        
+        .compliance-results {
+            margin-top: 20px;
+        }
+        
+        .compliance-item {
+            display: flex;
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 4px;
+            background-color: #F1F5F9;
+        }
+        
+        .compliance-item.success {
+            background-color: #DCFCE7;
+            border-left: 3px solid var(--success);
+        }
+        
+        .compliance-item.warning {
+            background-color: #FEF3C7;
+            border-left: 3px solid var(--warning);
+        }
+        
+        .compliance-item.error {
+            background-color: #FEE2E2;
+            border-left: 3px solid var(--danger);
+        }
+        
+        .compliance-icon {
+            width: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .compliance-message {
+            flex: 1;
+        }
+        
+        .channel-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .channel-option {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 8px 12px;
+            border: 1px solid #CBD5E1;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .channel-option.selected {
+            border-color: var(--primary);
+            background-color: #EFF6FF;
+        }
+        
+        .channel-logo {
+            width: 20px;
+            height: 20px;
+            background-color: #CBD5E1;
+            border-radius: 50%;
+        }
+        
+        .export-progress {
+            margin-top: 20px;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background-color: #E2E8F0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: var(--success);
+            width: 70%;
+        }
+        
+        .export-status {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 5px;
+            font-size: 12px;
+        }
+        
+        .review-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .review-table th,
+        .review-table td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #E2E8F0;
+        }
+        
+        .review-table th {
+            background-color: #F8FAFC;
+            font-weight: 600;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+        
+        .status-pending {
+            background-color: #FEF3C7;
+            color: #92400E;
+        }
+        
+        .status-approved {
+            background-color: #DCFCE7;
+            color: #166534;
+        }
+        
+        .status-rejected {
+            background-color: #FEE2E2;
+            color: #991B1B;
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .metric-card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: 15px;
+        }
+        
+        .metric-title {
+            font-size: 12px;
+            color: var(--gray);
+            margin-bottom: 5px;
+        }
+        
+        .metric-value {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .metric-trend {
+            display: flex;
+            align-items: center;
+            font-size: 12px;
+        }
+        
+        .trend-up {
+            color: var(--success);
+        }
+        
+        .trend-down {
+            color: var(--danger);
+        }
+        
+        .performance-chart {
+            height: 300px;
+            background-color: #F8FAFC;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+        }
+        
+        .library-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .library-item {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .library-preview {
+            height: 120px;
+            background-color: #F1F5F9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+        }
+        
+        .library-info {
+            padding: 15px;
+        }
+        
+        .library-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .library-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            font-size: 12px;
+            color: var(--gray);
+        }
+        
+        .best-practice {
+            display: inline-block;
+            padding: 3px 6px;
+            background-color: #FEF3C7;
+            color: #92400E;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar">
+            <div class="logo">
+                <h1>Creative Factory</h1>
+                <span>Modular Creative Platform</span>
+            </div>
+            <ul class="menu">
+                <li class="menu-item">
+                    <i>📋</i> Brief & Goals
+                </li>
+                <li class="menu-item active">
+                    <i>🎬</i> Template Selection
+                </li>
+                <li class="menu-item">
+                    <i>🧩</i> Module Builder
+                </li>
+                <li class="menu-item">
+                    <i>✅</i> Compliance & QA
+                </li>
+                <li class="menu-item">
+                    <i>🚀</i> Export & Publish
+                </li>
+                <li class="menu-item">
+                    <i>👁️</i> Review & Approval
+                </li>
+                <li class="menu-item">
+                    <i>📊</i> Performance & Testing
+                </li>
+                <li class="menu-item">
+                    <i>📚</i> Module Library
+                </li>
+            </ul>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <div class="header">
+                <h2>Module Builder</h2>
+                <div class="header-actions">
+                    <button class="btn btn-secondary">Save Draft</button>
+                    <button class="btn btn-primary">Run Compliance Check</button>
+                </div>
+            </div>
+
+            <!-- Module Builder Section -->
+            <div class="card">
+                <div class="card-header">
+                    <div>Testimonial Storyboard</div>
+                    <div>Project: Summer Campaign 2025</div>
+                </div>
+                <div class="card-body">
+                    <div class="module-builder">
+                        <!-- Module Library (Left Side) -->
+                        <div class="module-library">
+                            <div class="module-search">
+                                <input type="text" class="form-control" placeholder="Search modules...">
+                            </div>
+                            <div class="module-categories">
+                                <div class="module-category active">All</div>
+                                <div class="module-category">Hook</div>
+                                <div class="module-category">Proof</div>
+                                <div class="module-category">Offer</div>
+                                <div class="module-category">CTA</div>
+                            </div>
+                            <div class="module-items">
+                                <div class="module-item">
+                                    <div class="module-title">Customer Testimonial Hook</div>
+                                    <div class="module-meta">
+                                        <span class="module-tag">Hook</span>
+                                        <span class="module-tag">Trust</span>
+                                        <span>⭐⭐⭐⭐</span>
+                                    </div>
+                                </div>
+                                <div class="module-item">
+                                    <div class="module-title">Problem Statement Hook</div>
+                                    <div class="module-meta">
+                                        <span class="module-tag">Hook</span>
+                                        <span class="module-tag">Pain</span>
+                                        <span>⭐⭐⭐</span>
+                                    </div>
+                                </div>
+                                <div class="module-item">
+                                    <div class="module-title">Before/After Results</div>
+                                    <div class="module-meta">
+                                        <span class="module-tag">Proof</span>
+                                        <span class="module-tag">Outcome</span>
+                                        <span>⭐⭐⭐⭐⭐</span>
+                                    </div>
+                                </div>
+                                <div class="module-item">
+                                    <div class="module-title">Product Benefits</div>
+                                    <div class="module-meta">
+                                        <span class="module-tag">Proof</span>
+                                        <span class="module-tag">Features</span>
+                                        <span>⭐⭐⭐</span>
+                                    </div>
+                                </div>
+                                <div class="module-item">
+                                    <div class="module-title">Limited Time Offer</div>
+                                    <div class="module-meta">
+                                        <span class="module-tag">Offer</span>
+                                        <span class="module-tag">Urgency</span>
+                                        <span>⭐⭐⭐⭐</span>
+                                    </div>
+                                </div>
+                                <div class="module-item">
+                                    <div class="module-title">Free Trial Offer</div>
+                                    <div class="module-meta">
+                                        <span class="module-tag">Offer</span>
+                                        <span class="module-tag">Low Risk</span>
+                                        <span>⭐⭐⭐⭐</span>
+                                    </div>
+                                </div>
+                                <div class="module-item">
+                                    <div class="module-title">Shop Now CTA</div>
+                                    <div class="module-meta">
+                                        <span class="module-tag">CTA</span>
+                                        <span class="module-tag">Direct</span>
+                                        <span>⭐⭐⭐</span>
+                                    </div>
+                                </div>
+                                <div class="module-item">
+                                    <div class="module-title">Learn More CTA</div>
+                                    <div class="module-meta">
+                                        <span class="module-tag">CTA</span>
+                                        <span class="module-tag">Soft</span>
+                                        <span>⭐⭐⭐</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Builder Canvas (Right Side) -->
+                        <div class="builder-canvas">
+                            <div class="storyboard-slots">
+                                <div class="slot">
+                                    <div class="slot-header">
+                                        <div class="slot-title">Hook (0:00-0:05)</div>
+                                        <div class="slot-actions">
+                                            <button class="btn btn-secondary">Replace</button>
+                                            <button class="btn btn-secondary">Remove</button>
+                                        </div>
+                                    </div>
+                                    <div class="slot-content filled">
+                                        <strong>Customer Testimonial Hook</strong>
+                                        <p>"I never thought I could achieve these results until I tried this product!"</p>
+                                    </div>
+                                </div>
+                                <div class="slot">
+                                    <div class="slot-header">
+                                        <div class="slot-title">Problem/Pain (0:05-0:10)</div>
+                                        <div class="slot-actions">
+                                            <button class="btn btn-secondary">Add</button>
+                                        </div>
+                                    </div>
+                                    <div class="slot-content empty">
+                                        Drag and drop a Problem/Pain module here
+                                    </div>
+                                </div>
+                                <div class="slot">
+                                    <div class="slot-header">
+                                        <div class="slot-title">Proof/Solution (0:10-0:20)</div>
+                                        <div class="slot-actions">
+                                            <button class="btn btn-secondary">Add</button>
+                                        </div>
+                                    </div>
+                                    <div class="slot-content empty">
+                                        Drag and drop a Proof/Solution module here
+                                    </div>
+                                </div>
+                                <div class="slot">
+                                    <div class="slot-header">
+                                        <div class="slot-title">Offer (0:20-0:25)</div>
+                                        <div class="slot-actions">
+                                            <button class="btn btn-secondary">Add</button>
+                                        </div>
+                                    </div>
+                                    <div class="slot-content empty">
+                                        Drag and drop an Offer module here
+                                    </div>
+                                </div>
+                                <div class="slot">
+                                    <div class="slot-header">
+                                        <div class="slot-title">CTA (0:25-0:30)</div>
+                                        <div class="slot-actions">
+                                            <button class="btn btn-secondary">Add</button>
+                                        </div>
+                                    </div>
+                                    <div class="slot-content empty">
+                                        Drag and drop a CTA module here
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="builder-preview">
+                                <div class="preview-header">
+                                    <div>Preview</div>
+                                    <div>
+                                        <button class="btn btn-secondary">Refresh</button>
+                                    </div>
+                                </div>
+                                <div class="preview-screen">
+                                    Creative preview will appear here as you build
+                                </div>
+                            </div>
+
+                            <div class="batch-actions">
+                                <div>
+                                    <button class="btn btn-secondary">Save Draft</button>
+                                    <button class="btn btn-secondary">Duplicate</button>
+                                </div>
+                                <div>
+                                    <button class="btn btn-accent">Create Batch Variations</button>
+                                    <button class="btn btn-primary">Run Compliance Check</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Compliance Check Results -->
+            <div class="card">
+                <div class="card-header">Compliance Check Results</div>
+                <div class="card-body">
+                    <div class="compliance-results">
+                        <div class="compliance-item success">
+                            <div class="compliance-icon">✅</div>
+                            <div class="compliance-message">
+                                <strong>Hook: Customer Testimonial</strong>
+                                <p>Compliant with industry guidelines.</p>
+                            </div>
+                        </div>
+                        <div class="compliance-item warning">
+                            <div class="compliance-icon">⚠️</div>
+                            <div class="compliance-message">
+                                <strong>Missing Proof/Solution</strong>
+                                <p>Add evidence to support claims made in the hook.</p>
+                            </div>
+                        </div>
+                        <div class="compliance-item error">
+                            <div class="compliance-icon">❌</div>
+                            <div class="compliance-message">
+                                <strong>Missing CTA</strong>
+                                <p>A clear call-to-action is required for this format.</p>
+                            </div>
+                        </div>
+                        <div class="compliance-item warning">
+                            <div class="compliance-icon">⚠️</div>
+                            <div class="compliance-message">
+                                <strong>Tracking parameters</strong>
+                                <p>UTM parameters need to be added for proper tracking.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Export & Publish -->
+            <div class="card">
+                <div class="card-header">Export & Publish</div>
+                <div class="card-body">
+                    <h4>Select Channels</h4>
+                    <div class="channel-options">
+                        <div class="channel-option selected">
+                            <div class="channel-logo"></div>
+                            <div>Facebook</div>
+                        </div>
+                        <div class="channel-option selected">
+                            <div class="channel-logo"></div>
+                            <div>Instagram</div>
+                        </div>
+                        <div class="channel-option">
+                            <div class="channel-logo"></div>
+                            <div>TikTok</div>
+                        </div>
+                        <div class="channel-option selected">
+                            <div class="channel-logo"></div>
+                            <div>Google Ads</div>
+                        </div>
+                        <div class="channel-option">
+                            <div class="channel-logo"></div>
+                            <div>YouTube</div>
+                        </div>
+                        <div class="channel-option">
+                            <div class="channel-logo"></div>
+                            <div>Zalo</div>
+                        </div>
+                    </div>
+
+                    <h4>Export Status</h4>
+                    <div class="export-progress">
+                        <div>Preparing creative assets for selected channels...</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill"></div>
+                        </div>
+                        <div class="export-status">
+                            <div>70% complete</div>
+                            <div>Estimated time: 1 min remaining</div>
+                        </div>
+                    </div>
+
+                    <div class="batch-actions" style="justify-content: flex-end;">
+                        <button class="btn btn-secondary">Cancel</button>
+                        <button class="btn btn-accent">Submit for Approval</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QA/Legal Review -->
+            <div class="card">
+                <div class="card-header">Review & Approval Queue</div>
+                <div class="card-body">
+                    <table class="review-table">
+                        <thead>
+                            <tr>
+                                <th>Creative Name</th>
+                                <th>Channel</th>
+                                <th>Submitted</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Testimonial_Summer2025_V1</td>
+                                <td>Facebook</td>
+                                <td>Today, 10:30 AM</td>
+                                <td><span class="status-badge status-pending">Pending</span></td>
+                                <td>
+                                    <button class="btn btn-secondary">View</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Testimonial_Summer2025_V2</td>
+                                <td>Instagram</td>
+                                <td>Today, 10:30 AM</td>
+                                <td><span class="status-badge status-pending">Pending</span></td>
+                                <td>
+                                    <button class="btn btn-secondary">View</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Comparison_Summer2025_V1</td>
+                                <td>Google Ads</td>
+                                <td>Yesterday, 3:15 PM</td>
+                                <td><span class="status-badge status-approved">Approved</span></td>
+                                <td>
+                                    <button class="btn btn-secondary">View</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Demo_Summer2025_V3</td>
+                                <td>TikTok</td>
+                                <td>Yesterday, 2:45 PM</td>
+                                <td><span class="status-badge status-rejected">Rejected</span></td>
+                                <td>
+                                    <button class="btn btn-secondary">View</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Performance & Testing -->
+            <div class="card">
+                <div class="card-header">Performance Analytics</div>
+                <div class="card-body">
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-title">CTR (Average)</div>
+                            <div class="metric-value">3.2%</div>
+                            <div class="metric-trend trend-up">
+                                ▲ 0.5% vs. benchmark
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-title">CVR (Average)</div>
+                            <div class="metric-value">1.8%</div>
+                            <div class="metric-trend trend-up">
+                                ▲ 0.3% vs. benchmark
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-title">CPA</div>
+                            <div class="metric-value">$12.40</div>
+                            <div class="metric-trend trend-down">
+                                ▼ $3.20 vs. benchmark
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-title">ROAS</div>
+                            <div class="metric-value">4.2x</div>
+                            <div class="metric-trend trend-up">
+                                ▲ 0.8x vs. benchmark
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="performance-chart">
+                        Performance chart visualization would appear here
+                    </div>
+
+                    <h4>Module Performance</h4>
+                    <table class="review-table">
+                        <thead>
+                            <tr>
+                                <th>Module</th>
+                                <th>Type</th>
+                                <th>CTR</th>
+                                <th>CVR</th>
+                                <th>Performance</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Customer Testimonial Hook</td>
+                                <td>Hook</td>
+                                <td>4.1%</td>
+                                <td>2.3%</td>
+                                <td><span class="status-badge status-approved">High Performing</span></td>
+                                <td>
+                                    <button class="btn btn-secondary">Promote</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Before/After Results</td>
+                                <td>Proof</td>
+                                <td>3.7%</td>
+                                <td>2.0%</td>
+                                <td><span class="status-badge status-approved">High Performing</span></td>
+                                <td>
+                                    <button class="btn btn-secondary">Promote</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Limited Time Offer</td>
+                                <td>Offer</td>
+                                <td>3.2%</td>
+                                <td>1.6%</td>
+                                <td><span class="status-badge status-pending">Average</span></td>
+                                <td>
+                                    <button class="btn btn-secondary">Iterate</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Shop Now CTA</td>
+                                <td>CTA</td>
+                                <td>2.3%</td>
+                                <td>0.9%</td>
+                                <td><span class="status-badge status-rejected">Low Performing</span></td>
+                                <td>
+                                    <button class="btn btn-secondary">Replace</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Module Library -->
+            <div class="card">
+                <div class="card-header">
+                    <div>Module Library</div>
+                    <div>
+                        <button class="btn btn-secondary">Filter</button>
+                        <button class="btn btn-accent">Add New Module</button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="library-grid">
+                        <div class="library-item">
+                            <div class="library-preview">
+                                Customer Testimonial Preview
+                            </div>
+                            <div class="library-info">
+                                <div class="library-title">Customer Testimonial Hook</div>
+                                <div>Trust-based hook featuring customer success stories</div>
+                                <div class="library-meta">
+                                    <div class="best-practice">Best Practice</div>
+                                    <div>⭐⭐⭐⭐⭐</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="library-item">
+                            <div class="library-preview">
+                                Before/After Results Preview
+                            </div>
+                            <div class="library-info">
+                                <div class="library-title">Before/After Results</div>
+                                <div>Visual proof showing transformation and outcomes</div>
+                                <div class="library-meta">
+                                    <div class="best-practice">Best Practice</div>
+                                    <div>⭐⭐⭐⭐</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="library-item">
+                            <div class="library-preview">
+                                Limited Time Offer Preview
+                            </div>
+                            <div class="library-info">
+                                <div class="library-title">Limited Time Offer</div>
+                                <div>Urgency-based offer with countdown element</div>
+                                <div class="library-meta">
+                                    <div></div>
+                                    <div>⭐⭐⭐</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="library-item">
+                            <div class="library-preview">
+                                Problem Statement Preview
+                            </div>
+                            <div class="library-info">
+                                <div class="library-title">Problem Statement Hook</div>
+                                <div>Pain-focused opening that addresses customer needs</div>
+                                <div class="library-meta">
+                                    <div></div>
+                                    <div>⭐⭐⭐⭐</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
