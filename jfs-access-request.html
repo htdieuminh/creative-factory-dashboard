@@ -46,11 +46,24 @@
   ol.plain li{margin:6px 0}
   footer{text-align:center;color:var(--muted);font-size:14px;padding-bottom:30px}
   .pb{break-before:page}
+  .edtools{position:fixed;top:10px;right:10px;z-index:50;display:flex;gap:6px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px;box-shadow:0 2px 10px rgba(0,0,0,.12);font-size:13px;align-items:center}
+  .edtools button{font:inherit;border:1px solid var(--line);background:#f5f6fa;border-radius:7px;padding:5px 10px;cursor:pointer}
+  .edtools button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .edtools .msg{color:var(--muted);padding:0 4px}
+  body.editing main,body.editing header .wrap{outline:2px dashed var(--gold);outline-offset:4px}
+  body.editing [contenteditable=true]:focus{outline:none}
+  @media print{.edtools{display:none}body.editing main,body.editing header .wrap{outline:none}}
   @media (max-width:640px){.steps{grid-template-columns:1fr}}
   @media print{body{background:#fff;font-size:14px;line-height:1.45}header{padding:22px 20px}header h1{font-size:24px}main{padding:10px 0}section{border-radius:8px;padding:16px;margin-bottom:12px;break-inside:avoid}section.long{break-inside:auto}th,td{padding:7px 6px}ul.check li{padding:5px 0 5px 30px}ul.check li:before{top:8px}}
 </style>
 </head>
 <body>
+<div class="edtools" id="edtools">
+  <button id="btnEdit" type="button">Edit text</button>
+  <button id="btnCopy" type="button">Copy text</button>
+  <button id="btnReset" type="button">Reset</button>
+  <span class="msg" id="edmsg"></span>
+</div>
 <header><div class="wrap">
   <h1>Jewish Family Service of Central NJ<br><span>Google Ad Grants Kickoff:</span> What We Need From You</h1>
   <p>Your Google Ad Grants account has been approved. To start building and launching your campaigns, we need the access and information listed below. Most items take about 2 minutes each.</p>
@@ -190,5 +203,34 @@
 <footer>Questions? <a href="mailto:info@mavenresults.com">info@mavenresults.com</a> · <a href="https://www.mavenresults.com">www.mavenresults.com</a></footer>
 
 </div></main>
+<script>
+(function(){
+  var KEY='jfs-access-request-edits-v1';
+  var hdr=document.querySelector('header .wrap'), main=document.querySelector('main .wrap');
+  var msg=document.getElementById('edmsg'), btn=document.getElementById('btnEdit');
+  function say(t){msg.textContent=t;clearTimeout(say.t);say.t=setTimeout(function(){msg.textContent='';},2500);}
+  function load(){try{var v=localStorage.getItem(KEY);if(v){var o=JSON.parse(v);hdr.innerHTML=o.h;main.innerHTML=o.m;say('Restored your saved edits');}}catch(e){}}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify({h:hdr.innerHTML,m:main.innerHTML}));say('Saved in this browser');}catch(e){say('Could not save in this browser');}}
+  var tm;function later(){clearTimeout(tm);tm=setTimeout(save,600);}
+  function setEdit(on){
+    document.body.classList.toggle('editing',on);btn.classList.toggle('on',on);btn.textContent=on?'Done editing':'Edit text';
+    hdr.contentEditable=on?'true':'false';main.contentEditable=on?'true':'false';
+    if(!on)save();
+  }
+  btn.addEventListener('click',function(){setEdit(!document.body.classList.contains('editing'));});
+  document.addEventListener('input',function(e){if(document.body.classList.contains('editing'))later();});
+  document.getElementById('btnCopy').addEventListener('click',function(){
+    var nl=String.fromCharCode(10);var t=(hdr.innerText+nl+nl+main.innerText).split(nl+nl+nl).join(nl+nl);
+    try{navigator.clipboard.writeText(t).then(function(){say('Text copied');},function(){say('Copy was blocked');});}catch(e){say('Copy was blocked');}
+  });
+  document.getElementById('btnReset').addEventListener('click',function(){
+    if(!btn.dataset.confirm){btn.dataset.confirm='1';say('Click Reset again to discard your edits');setTimeout(function(){delete btn.dataset.confirm;},3000);return;}
+    try{localStorage.removeItem(KEY);}catch(e){} location.reload();
+  });
+  // keep the confirm flag on the Reset click only
+  document.getElementById('btnReset').addEventListener('click',function(){});
+  load();
+})();
+</script>
 </body>
 </html>
