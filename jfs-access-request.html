@@ -23,6 +23,14 @@
   th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
   tr{break-inside:avoid}
   .tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600;background:#fdf3d8;color:#7a5600;white-space:nowrap}
+  .tag.done{background:#d6f0de;color:#14663a}
+  .tag.need{background:#ffd9a8;color:#8a3b00}
+  tr.need td{background:#fff1c2}
+  tr.done td{background:#f0faf3}
+  mark{background:#ffe27a;padding:0 3px;border-radius:3px;font-weight:600}
+  ul.check li.done:before{background:#1f9d55;border-color:#1f9d55;content:"✓";color:#fff;font-size:12px;line-height:11px;text-align:center;font-weight:700}
+  ul.check li.need{background:#fff1c2}
+  .legend{font-size:13px;color:var(--muted);margin:0 0 10px}
   .tag.opt{background:#e9edf5;color:#44506b}
   ul.check{list-style:none;margin:0;padding:0}
   ul.check li{padding:7px 0 7px 30px;position:relative;border-bottom:1px dashed var(--line);break-inside:avoid}
@@ -46,6 +54,7 @@
   ol.plain li{margin:6px 0}
   footer{text-align:center;color:var(--muted);font-size:14px;padding-bottom:30px}
   .pb{break-before:page}
+  @media print{table{font-size:13px}ul.check{font-size:13px}td:last-child{white-space:nowrap}th,td{padding:4px 8px}ul.check li{padding:4px 0 4px 30px}ul.check li:before{top:7px}.legend{margin:0 0 6px}}
   .edtools{position:fixed;top:10px;right:10px;z-index:50;display:flex;gap:6px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px;box-shadow:0 2px 10px rgba(0,0,0,.12);font-size:13px;align-items:center}
   .edtools button{font:inherit;border:1px solid var(--line);background:#f5f6fa;border-radius:7px;padding:5px 10px;cursor:pointer}
   .edtools button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
@@ -73,15 +82,16 @@
 <section>
   <h2>1. Access we need</h2>
   <p class="sub">Please add <strong><code>info@mavenresults.com</code></strong> to each account below.</p>
+  <p class="legend"><span class="tag done">&#10003; Shared</span> already received &nbsp; <span class="tag need">Still needed</span> highlighted in yellow</p>
   <table>
     <thead><tr><th>Account</th><th>Access level</th><th>Who can do it</th><th></th></tr></thead>
     <tbody>
-      <tr><td><strong>Google Ads</strong> (Ad Grants account). Please also send us the 10-digit Customer ID.</td><td>Admin</td><td>Account admin</td><td><span class="tag">Required</span></td></tr>
-      <tr><td><strong>Google Analytics 4</strong> (website property)</td><td>Editor</td><td>Administrator</td><td><span class="tag">Required</span></td></tr>
-      <tr><td><strong>Google Tag Manager</strong> (if your website uses it)</td><td>Publish</td><td>Container admin</td><td><span class="tag">Required</span></td></tr>
-      <tr><td><strong>Website CMS</strong> (to add tracking and edit landing pages)</td><td>Editor</td><td>Website manager</td><td><span class="tag">Required</span></td></tr>
-      <tr><td><strong>Google Search Console</strong></td><td>Full</td><td>Owner</td><td><span class="tag">Required</span></td></tr>
-      <tr><td><strong>Google Business Profile</strong> (for local searches)</td><td>Manager</td><td>Owner</td><td><span class="tag opt">Recommended</span></td></tr>
+      <tr class="done"><td><strong>Google Ads</strong> (Ad Grants account). <mark>Still needed: the 10-digit Customer ID.</mark></td><td>Admin</td><td>Account admin</td><td><span class="tag done">&#10003; Shared</span></td></tr>
+      <tr class="need"><td><strong>Google Analytics 4</strong> (website property)</td><td>Editor</td><td>Administrator</td><td><span class="tag need">Still needed</span></td></tr>
+      <tr class="need"><td><strong>Google Tag Manager</strong> (if your website uses it)</td><td>Publish</td><td>Container admin</td><td><span class="tag need">Still needed</span></td></tr>
+      <tr class="need"><td><strong>Website CMS</strong> (to add tracking and edit landing pages)</td><td>Editor</td><td>Website manager</td><td><span class="tag need">Still needed</span></td></tr>
+      <tr class="need"><td><strong>Google Search Console</strong></td><td>Full</td><td>Owner</td><td><span class="tag need">Still needed</span></td></tr>
+      <tr class="need"><td><strong>Google Business Profile</strong> (for local searches)</td><td>Manager</td><td>Owner</td><td><span class="tag need">Still needed</span> <span class="tag opt">Recommended</span></td></tr>
     </tbody>
   </table>
 </section>
@@ -89,12 +99,12 @@
 <section>
   <h2>2. Information we need</h2>
   <ul class="check">
-    <li><strong>Priority services</strong> to advertise first (our understanding is that mental health counseling is the main focus; please tell us about any others), and the page on your website for each one.</li>
-    <li><strong>Target towns and service areas</strong>, including the new office and any partner agency locations where your therapists work.</li>
-    <li><strong>Office address(es) and opening hours.</strong></li>
-    <li><strong>Insurance plans and Medicare coverage</strong> you accept, and any plans you do not accept.</li>
-    <li><strong>Who handles intake:</strong> the person or team that receives calls and form submissions, the phone number(s), and the intake form page we should track.</li>
-    <li><strong>Required legal wording or disclaimers</strong> for healthcare services.</li>
+    <li class="done"><strong>Priority services</strong> to advertise first (our understanding is that mental health counseling is the main focus; please tell us about any others), and the page on your website for each one. <span class="tag done">&#10003; Received</span></li>
+    <li class="done"><strong>Target towns and service areas</strong>, including the new office and any partner agency locations where your therapists work. <span class="tag done">&#10003; Received</span></li>
+    <li class="done"><strong>Office address(es) and opening hours.</strong> <span class="tag done">&#10003; Received</span></li>
+    <li class="done"><strong>Insurance plans and Medicare coverage</strong> you accept, and any plans you do not accept. <span class="tag done">&#10003; Received</span></li>
+    <li class="done"><strong>Who handles intake:</strong> the person or team that receives calls and form submissions, the phone number(s), and the intake form page we should track. <span class="tag done">&#10003; Received</span> <mark>Still needed: the intake form page URL, if one exists.</mark></li>
+    <li class="done"><strong>Required legal wording or disclaimers</strong> for healthcare services. <span class="tag done">&#10003; Received</span></li>
   </ul>
 </section>
 
